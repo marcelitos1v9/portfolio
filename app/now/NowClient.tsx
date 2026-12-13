@@ -1,5 +1,7 @@
 "use client"
 
+import { PageTitle } from "@/components/ui/Chapter"
+
 import { useLanguage } from "@/contexts/LanguageContext"
 import { NOW_SECTIONS, NOW_UPDATED_AT } from "@/lib/data/now"
 import type { ActivityItem } from "@/lib/data/github"
@@ -39,23 +41,11 @@ export default function NowClient({ activity = [] }: { activity?: ActivityItem[]
 
 
   return (
-    <div style={{ maxWidth: 760 }}>
+    <div className="now-page">
       <span className="label-mono" style={{ display: "block", marginBottom: "0.75rem" }}>
         {t.now_label}
       </span>
-      <h1
-        style={{
-          fontFamily: "var(--font-fraunces)",
-          fontSize: "clamp(2.5rem, 7vw, 5rem)",
-          fontWeight: 300,
-          color: "var(--color-heading)",
-          lineHeight: 1.05,
-          letterSpacing: "-0.01em",
-          marginBottom: "1.25rem",
-        }}
-      >
-        {t.now_heading}
-      </h1>
+      <PageTitle title={t.now_heading} />
       <p
         style={{
           fontFamily: "var(--font-dm-sans)",
@@ -79,14 +69,14 @@ export default function NowClient({ activity = [] }: { activity?: ActivityItem[]
         {t.now_updated} {fmtDate(NOW_UPDATED_AT)}
       </p>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "clamp(2rem, 4vw, 3rem)" }}>
+      <div className="now-sections">
         {NOW_SECTIONS.map((section) => (
           <section key={section.title_en}>
             <h2
               style={{
                 fontFamily: "var(--font-dm-mono)",
-                fontSize: "0.7rem",
-                letterSpacing: "0.2em",
+                fontSize: "1.1rem",
+                letterSpacing: "0.03em",
                 textTransform: "uppercase",
                 color: "var(--color-accent)",
                 marginBottom: "1rem",
@@ -149,8 +139,8 @@ export default function NowClient({ activity = [] }: { activity?: ActivityItem[]
             <h2
               style={{
                 fontFamily: "var(--font-dm-mono)",
-                fontSize: "0.7rem",
-                letterSpacing: "0.2em",
+                fontSize: "1.1rem",
+                letterSpacing: "0.03em",
                 textTransform: "uppercase",
                 color: "var(--color-accent)",
                 marginBottom: "1rem",

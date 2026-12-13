@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Fraunces, DM_Mono, DM_Sans } from "next/font/google"
 import "./globals.css"
+import "./portfolio.css"
 // Lenis' own stylesheet. Without it `lenis.stop()` is a no-op for the
 // native scrollbar, so the page kept scrolling behind the open command
 // palette and mobile menu; it also supplies `[data-lenis-prevent]`.
@@ -59,7 +60,6 @@ export const metadata: Metadata = {
     "Medallion Architecture",
     "Full Stack",
     "Registro SP",
-    "Compass UOL",
   ],
   authors: [{ name: "Marcelo Augusto Aguiar da Cruz" }],
   creator: "Marcelo Augusto Aguiar da Cruz",

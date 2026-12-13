@@ -12,8 +12,6 @@ type LenisContextType = {
 
 const LenisContext = createContext<LenisContextType | null>(null)
 
-const HEADER_OFFSET = 64
-
 export default function LenisProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null)
 
@@ -35,9 +33,15 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
     }
     frameId = requestAnimationFrame(raf)
 
-    // Intercept in-page anchor clicks so they account for the fixed navbar
-    // and use Lenis smooth scrolling.
+    // Native focus scrolling can move the viewport before Lenis sees the scroll event.
+    // Resolve anchor positions against the actual viewport, including the CSS header gap.
+    function goToAnchor(target: HTMLElement, immediate: boolean) {
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+      const top = window.scrollY + target.getBoundingClientRect().top - margin
+      lenis.scrollTo(top, { force: true, immediate })
+    }
     const onClick = (e: MouseEvent) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
       const anchor = (e.target as HTMLElement | null)?.closest?.("a")
       if (!anchor) return
       const href = anchor.getAttribute("href")
@@ -50,9 +54,9 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       const target = document.getElementById(id)
       if (!target) return
       e.preventDefault()
-      lenis.scrollTo(target, { offset: -HEADER_OFFSET })
+      goToAnchor(target, reduceMotion)
       // Update the URL hash without re-triggering native jump
-      history.replaceState(null, "", `#${id}`)
+      history.replaceState(history.state, "", `#${id}`)
     }
     document.addEventListener("click", onClick)
 
@@ -62,9 +66,7 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       const id = hash.slice(1)
       const el = document.getElementById(id)
       if (!el) return
-      requestAnimationFrame(() =>
-        lenis.scrollTo(el, { offset: -HEADER_OFFSET, immediate: reduceMotion })
-      )
+      requestAnimationFrame(() => goToAnchor(el, reduceMotion))
     }
 
     // Smooth scroll on initial load if URL has a hash, and when it changes later
@@ -81,7 +83,7 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
     }
   }, [])
 
-  const scrollTo = (target: string | number | HTMLElement, offset = -HEADER_OFFSET) => {
+  const scrollTo = (target: string | number | HTMLElement, offset = 0) => {
     lenisRef.current?.scrollTo(target, { offset })
   }
   const stop = () => lenisRef.current?.stop()

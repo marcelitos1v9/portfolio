@@ -5,6 +5,7 @@ export type TimelineEntry = {
   description: string
   description_en: string
   detail?: string
+  detail_en?: string
 }
 
 export const timelineData: TimelineEntry[] = [
@@ -14,6 +15,7 @@ export const timelineData: TimelineEntry[] = [
     label_en: "ETEC",
     description: "Técnico em Desenvolvimento de Sistemas",
     description_en: "IT Systems Development Technician",
+    detail_en: "ETEC · Technical diploma",
     detail: "ETEC · formação técnica",
   },
   {
@@ -22,6 +24,7 @@ export const timelineData: TimelineEntry[] = [
     label_en: "Fatec Registro",
     description: "Início do curso de DSM",
     description_en: "Started DSM degree",
+    detail_en: "Multiplatform Software Development degree",
     detail: "Tecnólogo em Desenvolvimento de Software Multiplataforma",
   },
   {
@@ -36,8 +39,8 @@ export const timelineData: TimelineEntry[] = [
     year: "2024",
     label: "Data Engineer",
     label_en: "Data Engineer",
-    description: "Compass UOL · O&G",
-    description_en: "Compass UOL · O&G",
+    description: "Compass UOL · Óleo e gás",
+    description_en: "Compass UOL · Oil and gas",
     detail: "GCP · BigQuery · Dataform · Medallion",
   },
   {

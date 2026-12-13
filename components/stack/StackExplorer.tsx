@@ -448,9 +448,10 @@ function DetailPanel({
 
       <h2
         style={{
-          fontFamily: "var(--font-fraunces)",
+          letterSpacing: "-.055em",
+          overflowWrap: "anywhere",
           fontSize: "clamp(2rem, 5vw, 3.5rem)",
-          fontWeight: 300,
+          fontWeight: 850,
           color: "var(--color-heading)",
           lineHeight: 1.1,
           marginBottom: "1.5rem",

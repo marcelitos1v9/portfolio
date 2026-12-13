@@ -12,22 +12,6 @@ export type NowItem = {
 
 export const NOW_SECTIONS: { title_pt: string; title_en: string; items: NowItem[] }[] = [
   {
-    title_pt: "Trabalho",
-    title_en: "Work",
-    items: [
-      {
-        tag: "DATA LAKE",
-        pt: "Migrando o pipeline FIFO multi-CD para versão totalmente serverless em Dataform — finalizando os testes de regressão.",
-        en: "Migrating the multi-CD FIFO pipeline to a fully serverless Dataform setup — wrapping up regression tests.",
-      },
-      {
-        tag: "MEDALLION",
-        pt: "Refinando a camada Silver com window functions mais agressivas para reduzir o custo de query do BI.",
-        en: "Refining the Silver layer with more aggressive window functions to cut BI query costs.",
-      },
-    ],
-  },
-  {
     title_pt: "Estudando",
     title_en: "Learning",
     items: [

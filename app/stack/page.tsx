@@ -1,3 +1,4 @@
+import Continue from "@/components/layout/Continue"
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
 import StackExplorer from "@/components/stack/StackExplorer"
@@ -25,6 +26,7 @@ export default function StackPage() {
       >
         <StackPageHeader />
         <StackExplorer />
+        <Continue page="stack" />
       </main>
       <Footer />
     </>

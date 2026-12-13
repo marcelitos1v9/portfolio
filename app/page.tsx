@@ -1,3 +1,4 @@
+import "./chapters.css"
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
 import Hero from "@/components/sections/Hero"
@@ -15,7 +16,7 @@ export default async function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="story">
         <Hero />
         <About />
         <Expertise />

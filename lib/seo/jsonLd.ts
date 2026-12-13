@@ -26,11 +26,6 @@ export function personJsonLd(baseUrl: string) {
       "@type": "EducationalOrganization",
       name: "Fatec Registro",
     },
-    worksFor: {
-      "@type": "Organization",
-      name: "Compass UOL",
-      url: "https://compass.uol/",
-    },
     knowsAbout: [
       "Data Engineering",
       "Google Cloud Platform",
