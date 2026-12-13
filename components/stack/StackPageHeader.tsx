@@ -1,5 +1,7 @@
 "use client"
 
+import { PageTitle } from "@/components/ui/Chapter"
+
 import { useLanguage } from "@/contexts/LanguageContext"
 
 export default function StackPageHeader() {
@@ -20,17 +22,7 @@ export default function StackPageHeader() {
       >
         {t.stack_label}
       </span>
-      <h1
-        style={{
-          fontFamily: "var(--font-fraunces)",
-          fontSize: "clamp(2.5rem, 7vw, 5rem)",
-          fontWeight: 300,
-          color: "var(--color-heading)",
-          lineHeight: 1.1,
-        }}
-      >
-        {t.stack_heading}
-      </h1>
+      <PageTitle title={t.stack_heading} />
     </div>
   )
 }

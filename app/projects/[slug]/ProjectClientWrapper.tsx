@@ -1,5 +1,7 @@
 "use client"
 
+import { PageTitle } from "@/components/ui/Chapter"
+
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { useLanguage } from "@/contexts/LanguageContext"
@@ -66,23 +68,11 @@ export default function ProjectClientWrapper({ project }: { project: ProjectEntr
             color: "var(--color-muted)",
           }}
         >
-          {project.period}
+          {lang === "en" ? project.period.replace("Presente", "Present") : project.period}
         </span>
       </div>
 
-      <h1
-        style={{
-          fontFamily: "var(--font-fraunces)",
-          fontSize: "clamp(2.5rem, 7vw, 5rem)",
-          fontWeight: 300,
-          color: "var(--color-heading)",
-          lineHeight: 1.05,
-          letterSpacing: "-0.01em",
-          marginBottom: "1.25rem",
-        }}
-      >
-        {project.name}
-      </h1>
+      <PageTitle title={project.name + " 2"} audio />
 
       <div
         style={{
@@ -209,6 +199,10 @@ export default function ProjectClientWrapper({ project }: { project: ProjectEntr
           )}
         </div>
       )}
+      <Link className="next-project" href="/#contact">
+        <small>{t.nav_contact}</small>
+        <strong>{t.contact_heading} ↗</strong>
+      </Link>
     </motion.article>
   )
 }
@@ -224,6 +218,7 @@ function projectLinkStyle(variant: "primary" | "muted"): React.CSSProperties {
     display: "inline-flex",
     alignItems: "center",
     minHeight: 44,
+    borderRadius: 40,
   }
   if (variant === "primary") {
     return {

@@ -13,7 +13,7 @@ serifada/monoespaçada.
 - **Framer Motion** para transições
 - **Lenis** para smooth scroll virtualizado
 - **DuckDB-WASM** (em `/playground`) rodando SQL no browser, sem backend
-- Custom cursor, scroll-progress, text scramble, intersection-observer
+- Custom cursor, scroll-progress, paisagem interativa em Canvas, intersection-observer
   compartilhado
 
 ## Stack do site ≠ stack do dono
@@ -31,7 +31,6 @@ app/
   template.tsx            # transição de rota
   icon.svg                # favicon (monograma MAA)
   opengraph-image.tsx     # OG da home (bilíngue, tech-term-only)
-  api/contact/route.ts    # entrega do formulário (Resend / webhook / mailto)
   cv/
     route.ts              # GET /cv?lang=pt|en → PDF
     ResumeDocument.tsx    # documento @react-pdf
@@ -58,10 +57,10 @@ components/
   sections/{Hero,About,Expertise,Projects,Timeline,Contact}.tsx
   stack/{StackExplorer,StackPageHeader}.tsx
   ui/{LenisProvider,CustomCursor,ScrollProgress,BackToTop,Providers,
-      CommandPalette,HeroParticles,KonamiCode,MermaidDiagram}.tsx
+      CommandPalette,DataLandscape,KonamiCode,MermaidDiagram}.tsx
 
 contexts/LanguageContext.tsx   # toggle PT/EN client-side, sincroniza <html lang>
-hooks/{useInView,useTextScramble,useMousePosition,useMediaQuery}.ts
+hooks/{useInView,useMousePosition,useMediaQuery}.ts
 lib/
   data/{projects,stack,timeline,now,github}.ts   # conteúdo + fetch do GitHub
   i18n/index.ts                                  # traduções (PT/EN)
@@ -98,13 +97,7 @@ Todas são **opcionais** — o site roda inteiro sem nenhuma delas. Veja
 | ----------------------- | --------------------------- | -------------------------------------------- |
 | `NEXT_PUBLIC_BASE_URL`  | `https://marceloaguiar.dev` | URL absoluta usada em OG, JSON-LD, sitemap   |
 | `GITHUB_TOKEN`          | —                           | Sobe o rate limit dos stats e do feed `/now` |
-| `RESEND_API_KEY`        | —                           | Entrega o formulário por email (Resend)      |
-| `CONTACT_TO`            | `marceloaugustocge@gmail.com` | Destinatário do formulário                 |
-| `CONTACT_FROM`          | `Portfolio <onboarding@resend.dev>` | Remetente no Resend                |
-| `CONTACT_WEBHOOK_URL`   | —                           | Alternativa ao Resend: POST do payload em JSON |
 
-Sem `RESEND_API_KEY` nem `CONTACT_WEBHOOK_URL`, `/api/contact` responde 501 e o
-formulário cai para um `mailto:` prefilled no cliente de email do visitante.
 
 ## i18n
 
@@ -123,8 +116,6 @@ Para adicionar uma chave de tradução:
 - Contraste do `--color-muted` ajustado para passar WCAG AA contra `--color-bg`.
 - `--color-decorative` (`#3A3A3A`) reservado para linhas/ornamentos não-text.
 - Cursor custom desativado em ponteiros coarse e dentro de inputs/textareas.
-- `aria-label` estático no `<h1>` do Hero para não vazar caracteres do scramble
-  para leitores de tela.
 - `prefers-reduced-motion` desabilita Lenis e reduz transições a quase zero.
 
 ## Performance / arquitetura

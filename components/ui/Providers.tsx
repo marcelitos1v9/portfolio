@@ -1,6 +1,6 @@
 "use client"
 
-import { AnimatePresence } from "framer-motion"
+import { AnimatePresence, MotionConfig } from "framer-motion"
 import { LanguageProvider } from "@/contexts/LanguageContext"
 import CustomCursor from "@/components/ui/CustomCursor"
 import ScrollProgress from "@/components/ui/ScrollProgress"
@@ -22,13 +22,15 @@ import CommandPalette from "@/components/ui/CommandPalette"
  */
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <LanguageProvider>
-      <CustomCursor />
-      <ScrollProgress />
-      <AnimatePresence mode="wait">{children}</AnimatePresence>
-      <BackToTop />
-      <KonamiCode />
-      <CommandPalette />
-    </LanguageProvider>
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <CustomCursor />
+        <ScrollProgress />
+        <AnimatePresence mode="wait">{children}</AnimatePresence>
+        <BackToTop />
+        <KonamiCode />
+        <CommandPalette />
+      </LanguageProvider>
+    </MotionConfig>
   )
 }

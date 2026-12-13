@@ -179,6 +179,8 @@ const styles = StyleSheet.create({
     lineHeight: 1.4,
   },
   timelineEntry: {
+    flexDirection: "row",
+    gap: 6,
     marginBottom: 4,
   },
   timelineYear: {
@@ -187,11 +189,13 @@ const styles = StyleSheet.create({
     color: PALETTE.accent,
   },
   timelineLabel: {
+    width: 108,
     fontSize: 9,
     color: PALETTE.ink,
     fontWeight: 500,
   },
   timelineDesc: {
+    flex: 1,
     fontSize: 8.5,
     color: PALETTE.muted,
   },
@@ -219,7 +223,7 @@ const COPY = {
     location: "Registro, SP · Brasil",
     summary: "Sumário",
     summaryText:
-      "Engenheiro de Dados com experiência em projetos de Data Lake corporativo em GCP, atuando em consultoria alocado em um cliente de grande porte do setor de energia. Foco em design e operação de pipelines end-to-end seguindo arquitetura medallion (Staging → Bronze → Silver → Gold) com BigQuery, Dataform, Datastream e Pub/Sub. Experiência complementar em full-stack, IA/ML aplicada (PyTorch U-Net) e cloud (AWS).",
+      "Engenheiro de Dados com experiência em data lakes corporativos no Google Cloud para o setor de óleo e gás. Foco em design e operação de pipelines end-to-end seguindo arquitetura medallion (Staging → Bronze → Silver → Gold) com BigQuery, Dataform, Datastream e Pub/Sub. Experiência complementar em full-stack, IA/ML aplicada (PyTorch U-Net) e cloud (AWS).",
     experience: "Experiência",
     education: "Formação",
     educationItems: [
@@ -242,7 +246,7 @@ const COPY = {
     location: "Registro, SP · Brazil",
     summary: "Summary",
     summaryText:
-      "Data Engineer with hands-on experience in enterprise Data Lake projects on GCP, working in consulting allocated to a large-scale energy sector client. Focused on designing and operating end-to-end pipelines following medallion architecture (Staging → Bronze → Silver → Gold) with BigQuery, Dataform, Datastream and Pub/Sub. Additional experience in full-stack, applied AI/ML (PyTorch U-Net) and cloud (AWS).",
+      "Data Engineer with experience building enterprise data lakes on Google Cloud for the oil and gas sector. Focused on designing and operating end-to-end pipelines following medallion architecture (Staging → Bronze → Silver → Gold) with BigQuery, Dataform, Datastream and Pub/Sub. Additional experience in full-stack, applied AI/ML (PyTorch U-Net) and cloud (AWS).",
     experience: "Experience",
     education: "Education",
     educationItems: [
@@ -310,6 +314,13 @@ export default function ResumeDocument({ lang }: { lang: Lang }) {
           {/* Main: experience */}
           <View style={styles.colMain}>
             <Text style={styles.sectionTitle}>{copy.experience}</Text>
+            <View style={styles.jobBlock} wrap={false}>
+              <Text style={styles.jobTitle}>Compass UOL · Data Engineer</Text>
+              <Text style={styles.jobContext}>{lang === "en" ? "Previous experience · Oil and gas" : "Experiência anterior · Óleo e gás"}</Text>
+              <Text style={styles.paragraph}>{lang === "en"
+                ? "Built and operated data pipelines on Google Cloud. Integrated SAP ERP data with Datastream and Pub/Sub, modeled data in BigQuery and orchestrated SQL transformations with Dataform."
+                : "Desenvolvi e operei pipelines no Google Cloud. Integrei dados do SAP ERP com Datastream e Pub/Sub, modelei dados no BigQuery e orquestrei transformações SQL com Dataform."}</Text>
+            </View>
             {projectsData.map((p) => {
               const role = lang === "en" ? p.role_en : p.role
               const context = lang === "en" ? p.context_en : p.context
@@ -320,7 +331,7 @@ export default function ResumeDocument({ lang }: { lang: Lang }) {
                     <Text style={styles.jobTitle}>
                       {p.name} · <Text style={{ color: PALETTE.accent }}>{role}</Text>
                     </Text>
-                    <Text style={styles.jobMeta}>{p.period}</Text>
+                    <Text style={styles.jobMeta}>{lang === "en" ? p.period.replace("Presente", "Present") : p.period}</Text>
                   </View>
                   <Text style={styles.jobContext}>{context}</Text>
                   {bullets.slice(0, 3).map((b, i) => (
@@ -339,9 +350,19 @@ export default function ResumeDocument({ lang }: { lang: Lang }) {
                 </View>
               )
             })}
+            <Text style={styles.sectionTitle}>{copy.timeline}</Text>
+            {timelineData.map((entry, i) => (
+              <View key={i} style={styles.timelineEntry}>
+                <Text style={styles.timelineYear}>{entry.year}</Text>
+                <Text style={styles.timelineLabel}>{lang === "en" ? entry.label_en : entry.label}</Text>
+                <Text style={styles.timelineDesc}>
+                  {lang === "en" ? entry.description_en : entry.description}
+                </Text>
+              </View>
+            ))}
           </View>
 
-          {/* Side: education, stack, timeline */}
+          {/* Side: education and stack */}
           <View style={styles.colSide}>
             <Text style={styles.sectionTitle}>{copy.education}</Text>
             {copy.educationItems.map((edu, i) => (
@@ -370,16 +391,6 @@ export default function ResumeDocument({ lang }: { lang: Lang }) {
               </Text>
             ))}
 
-            <Text style={styles.sectionTitle}>{copy.timeline}</Text>
-            {timelineData.map((entry, i) => (
-              <View key={i} style={styles.timelineEntry}>
-                <Text style={styles.timelineYear}>{entry.year}</Text>
-                <Text style={styles.timelineLabel}>{lang === "en" ? entry.label_en : entry.label}</Text>
-                <Text style={styles.timelineDesc}>
-                  {lang === "en" ? entry.description_en : entry.description}
-                </Text>
-              </View>
-            ))}
           </View>
         </View>
 

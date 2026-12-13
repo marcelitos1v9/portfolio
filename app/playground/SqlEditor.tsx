@@ -140,12 +140,12 @@ export default function SqlEditor({ getConnection, pipelineDone, t, lang }: Prop
         </span>
         <h2
           style={{
-            fontFamily: "var(--font-fraunces)",
+            letterSpacing: "-.055em",
+            overflowWrap: "anywhere",
             fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
-            fontWeight: 300,
+            fontWeight: 850,
             color: "var(--color-heading)",
             lineHeight: 1.15,
-            letterSpacing: "-0.01em",
             marginBottom: "0.75rem",
           }}
         >

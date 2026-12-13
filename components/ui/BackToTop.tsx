@@ -26,7 +26,7 @@ export default function BackToTop() {
 
   const onClick = () => {
     if (lenis) lenis.scrollTo(0, 0)
-    else window.scrollTo({ top: 0, behavior: "smooth" })
+    else window.scrollTo({ top: 0, behavior: "auto" })
   }
 
   return (

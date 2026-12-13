@@ -1,5 +1,7 @@
 "use client"
 
+import { PageTitle } from "@/components/ui/Chapter"
+
 import { useCallback, useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { useLanguage } from "@/contexts/LanguageContext"
@@ -180,19 +182,7 @@ export default function PlaygroundClient() {
         <span className="label-mono" style={{ display: "block", marginBottom: "0.75rem" }}>
           /playground
         </span>
-        <h1
-          style={{
-            fontFamily: "var(--font-fraunces)",
-            fontSize: "clamp(2.5rem, 7vw, 5rem)",
-            fontWeight: 300,
-            color: "var(--color-heading)",
-            lineHeight: 1.05,
-            letterSpacing: "-0.01em",
-            marginBottom: "1.25rem",
-          }}
-        >
-          {lang === "en" ? "Pipeline, in your browser." : "Pipeline, no seu browser."}
-        </h1>
+        <PageTitle title={lang === "en" ? "SQL playground" : "Laboratório SQL"} />
         <p
           style={{
             fontFamily: "var(--font-dm-sans)",
@@ -247,32 +237,20 @@ export default function PlaygroundClient() {
         </span>
       </div>
 
-      {/* Pipeline cards (horizontal scroll on mobile, like Expertise) */}
-      <div
-        className="hide-scrollbar"
-        style={{ overflowX: "auto", paddingBottom: "1rem", marginBottom: "1.5rem" }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "stretch",
-            gap: "0.5rem",
-            minWidth: "min-content",
-          }}
-        >
-          {STEPS.map((step, i) => (
-            <div key={step.key} style={{ display: "flex", alignItems: "center" }}>
-              <StepCard
-                step={step}
-                status={stepStatus[step.key]}
-                active={activeKey === step.key}
-                onClick={() => setActiveKey(step.key)}
-                lang={lang}
-              />
-              {i < STEPS.length - 1 && <Arrow done={stepStatus[STEPS[i + 1].key] === "done"} />}
-            </div>
-          ))}
-        </div>
+      {/* Pipeline stages */}
+      <div className="sql-stages">
+        {STEPS.map((step, i) => (
+          <div key={step.key} style={{ display: "flex", alignItems: "center" }}>
+            <StepCard
+              step={step}
+              status={stepStatus[step.key]}
+              active={activeKey === step.key}
+              onClick={() => setActiveKey(step.key)}
+              lang={lang}
+            />
+            {i < STEPS.length - 1 && <Arrow done={stepStatus[STEPS[i + 1].key] === "done"} />}
+          </div>
+        ))}
       </div>
 
       {/* Step description */}
@@ -397,8 +375,9 @@ function StepCard({
       onClick={onClick}
       aria-pressed={active}
       style={{
-        width: "clamp(160px, 22vw, 220px)",
-        padding: "1.25rem",
+        flex: 1,
+        minWidth: 0,
+        padding: "clamp(.55rem, 1.3vw, 1.25rem)",
         background: active ? "var(--color-surface)" : "transparent",
         border: `1px solid ${active ? "var(--color-accent)" : "var(--color-border)"}`,
         textAlign: "left",
@@ -406,7 +385,7 @@ function StepCard({
         position: "relative",
         flexShrink: 0,
         transition: "border-color 0.2s, background 0.2s, opacity 0.2s",
-        opacity: status === "idle" && !active ? 0.6 : 1,
+        opacity: status === "idle" && !active ? 0.9 : 1,
         color: "inherit",
         fontFamily: "inherit",
         minHeight: 120,
@@ -750,6 +729,7 @@ function DataPreview({
 
 function ctaButton(disabled: boolean): React.CSSProperties {
   return {
+    borderRadius: 40,
     fontFamily: "var(--font-dm-mono)",
     fontSize: "0.75rem",
     letterSpacing: "0.1em",
@@ -765,6 +745,7 @@ function ctaButton(disabled: boolean): React.CSSProperties {
 
 function ghostButton(disabled: boolean): React.CSSProperties {
   return {
+    borderRadius: 40,
     fontFamily: "var(--font-dm-mono)",
     fontSize: "0.75rem",
     letterSpacing: "0.1em",

@@ -25,8 +25,8 @@ export const stackData: StackCategory[] = [
           "Plataforma principal onde toda a infraestrutura do Data Lake corporativo reside — desde ingestão até consumo analítico nas camadas Bronze, Silver e Gold.",
         description_en:
           "Primary platform where the entire corporate Data Lake infrastructure resides — from ingestion through analytical consumption across Bronze, Silver, and Gold layers.",
-        context: "Compass UOL · Cliente Energia",
-        context_en: "Compass UOL · Energy Client",
+        context: "Experiência anterior · Compass UOL · Óleo e gás",
+        context_en: "Previous experience · Compass UOL · Oil and gas",
       },
       {
         name: "BigQuery",
@@ -34,8 +34,8 @@ export const stackData: StackCategory[] = [
           "Data warehouse columnar para armazenamento e consulta analítica em escala. Utilizado com particionamento eficiente, clustering e window functions complexas nas camadas da medallion architecture.",
         description_en:
           "Columnar data warehouse for large-scale analytical storage and querying. Used with efficient partitioning, clustering, and complex window functions across medallion architecture layers.",
-        context: "Compass UOL · Cliente Energia",
-        context_en: "Compass UOL · Energy Client",
+        context: "Experiência anterior · Compass UOL · Óleo e gás",
+        context_en: "Previous experience · Compass UOL · Oil and gas",
       },
       {
         name: "Cloud Run",
@@ -43,8 +43,8 @@ export const stackData: StackCategory[] = [
           "Execução de workers de ingestão containerizados, escalando a zero quando não há carga — viabilizando processamento serverless sem gerenciamento de infraestrutura.",
         description_en:
           "Execution of containerized ingestion workers, scaling to zero under no load — enabling serverless processing without infrastructure management.",
-        context: "Compass UOL · Cliente Energia",
-        context_en: "Compass UOL · Energy Client",
+        context: "Experiência anterior · Compass UOL · Óleo e gás",
+        context_en: "Previous experience · Compass UOL · Oil and gas",
       },
       {
         name: "Pub/Sub",
@@ -52,8 +52,8 @@ export const stackData: StackCategory[] = [
           "Mensageria para eventos de ingestão em tempo real, desacoplando produtores de consumidores e garantindo entrega confiável de eventos entre sistemas.",
         description_en:
           "Messaging for real-time ingestion events, decoupling producers from consumers and ensuring reliable event delivery between systems.",
-        context: "Compass UOL · Cliente Energia",
-        context_en: "Compass UOL · Energy Client",
+        context: "Experiência anterior · Compass UOL · Óleo e gás",
+        context_en: "Previous experience · Compass UOL · Oil and gas",
       },
       {
         name: "Datastream",
@@ -61,8 +61,8 @@ export const stackData: StackCategory[] = [
           "CDC (Change Data Capture) para replicação de dados relacionais com baixa latência — integrando fontes como SAP ERP e plataformas de gestão de serviços ao Data Lake.",
         description_en:
           "CDC (Change Data Capture) for low-latency relational data replication — integrating sources like SAP ERP and service management platforms into the Data Lake.",
-        context: "Compass UOL · Cliente Energia",
-        context_en: "Compass UOL · Energy Client",
+        context: "Experiência anterior · Compass UOL · Óleo e gás",
+        context_en: "Previous experience · Compass UOL · Oil and gas",
       },
       {
         name: "AWS",
@@ -85,8 +85,8 @@ export const stackData: StackCategory[] = [
           "Orquestração de transformações SQL com dependency graph automático, testes de qualidade de dados e documentação de linhagem entre camadas. Principal ferramenta de ELT no pipeline.",
         description_en:
           "SQL transformation orchestration with automatic dependency graph, data quality tests, and lineage documentation across layers. Primary ELT tool in the pipeline.",
-        context: "Compass UOL · Cliente Energia",
-        context_en: "Compass UOL · Energy Client",
+        context: "Experiência anterior · Compass UOL · Óleo e gás",
+        context_en: "Previous experience · Compass UOL · Oil and gas",
       },
       {
         name: "SQL (BigQuery dialect)",
@@ -94,17 +94,17 @@ export const stackData: StackCategory[] = [
           "Modelagem analítica nas camadas Bronze → Silver → Gold com CTEs complexas, window functions, partições e estratégias de incremental load. Convenções de nomenclatura por domínio de negócio.",
         description_en:
           "Analytical modeling across Bronze → Silver → Gold layers with complex CTEs, window functions, partitions, and incremental load strategies. Domain-based naming conventions.",
-        context: "Compass UOL · Cliente Energia",
-        context_en: "Compass UOL · Energy Client",
+        context: "Experiência anterior · Compass UOL · Óleo e gás",
+        context_en: "Previous experience · Compass UOL · Oil and gas",
       },
       {
         name: "JavaScript UDFs",
         description:
-          "Lógica de negócio que não cabe em SQL puro — como alocação FIFO multi-centro de distribuição em BigQuery. Migração de solução em planilhas para execução serverless em escala.",
+          "Lógica de negócio que não cabe em SQL puro — como alocação logística em BigQuery. Migração de solução em planilhas para execução serverless em escala.",
         description_en:
-          "Business logic that doesn't fit in pure SQL — such as multi-distribution-center FIFO allocation in BigQuery. Migration from spreadsheet solution to serverless execution at scale.",
-        context: "Compass UOL · Cliente Energia",
-        context_en: "Compass UOL · Energy Client",
+          "Business logic that doesn't fit in pure SQL — such as logistics allocation in BigQuery. Migration from spreadsheet solution to serverless execution at scale.",
+        context: "Experiência anterior · Compass UOL · Óleo e gás",
+        context_en: "Previous experience · Compass UOL · Oil and gas",
       },
       {
         name: "dbt (conceitos)",
@@ -128,8 +128,8 @@ export const stackData: StackCategory[] = [
           "Flask APIs com autenticação JWT, processamento de áudio com PyTorch U-Net, automação de dados com Pandas e FastAPI. Linguagem principal para backends e ML aplicado.",
         description_en:
           "Flask APIs with JWT authentication, audio processing with PyTorch U-Net, data automation with Pandas and FastAPI. Primary language for backends and applied ML.",
-        context: "CalmWave · separar_audio · Fatec",
-        context_en: "CalmWave · separar_audio · Fatec",
+        context: "CalmWave · Fatec",
+        context_en: "CalmWave · Fatec",
       },
       {
         name: "TypeScript / JavaScript",
@@ -137,8 +137,8 @@ export const stackData: StackCategory[] = [
           "TypeScript em projetos Next.js, React e Node.js. JavaScript para UDFs no BigQuery e ferramentas como o identador-de-sql. Projetos deployed em produção via Vercel.",
         description_en:
           "TypeScript in Next.js, React, and Node.js projects. JavaScript for BigQuery UDFs and tooling. Production projects deployed via Vercel.",
-        context: "Analise-Moedas-BRL · VVAI · Projetos pessoais",
-        context_en: "Analise-Moedas-BRL · VVAI · Personal projects",
+        context: "VVAI · Projetos pessoais",
+        context_en: "VVAI · Personal projects",
       },
       {
         name: "Go",
@@ -146,8 +146,8 @@ export const stackData: StackCategory[] = [
           "API REST de gestão de estoque construída em Go — explorando concorrência nativa, performance e a abordagem minimalista da linguagem para serviços de backend de alta performance.",
         description_en:
           "REST inventory management API built in Go — exploring native concurrency, performance, and the language's minimalist approach for high-performance backend services.",
-        context: "estoque-api-GO · Projetos pessoais",
-        context_en: "estoque-api-GO · Personal projects",
+        context: "Projetos pessoais",
+        context_en: "Personal projects",
       },
       {
         name: "Kotlin / Android",
@@ -170,11 +170,11 @@ export const stackData: StackCategory[] = [
       {
         name: "Next.js / React",
         description:
-          "Frontend e fullstack com App Router, Server Components e SSR. Projetos deployed em produção — incluindo este portfolio, painel admin do CalmWave e Analise Moedas BRL.",
+          "Frontend e fullstack com App Router, Server Components e SSR. Uso essas ferramentas neste portfólio.",
         description_en:
-          "Frontend and fullstack with App Router, Server Components, and SSR. Production projects — including this portfolio, CalmWave's admin dashboard, and Analise Moedas BRL.",
-        context: "Portfolio · CalmWave · Projetos pessoais",
-        context_en: "Portfolio · CalmWave · Personal projects",
+          "Frontend and fullstack with App Router, Server Components, and SSR. I use these tools in this portfolio.",
+        context: "Portfolio · Projetos pessoais",
+        context_en: "Portfolio · Personal projects",
       },
     ],
   },
@@ -185,9 +185,9 @@ export const stackData: StackCategory[] = [
       {
         name: "PostgreSQL / Supabase",
         description:
-          "Banco relacional para persistência em aplicações. Supabase como Backend-as-a-service com auth integrado, realtime e storage — usado no CalmWave para usuários e histórico de sessões.",
+          "Banco relacional para persistência em aplicações. Supabase como Backend-as-a-service com auth integrado, realtime e storage — usado no CalmWave para autenticação e sincronização opcional de gravações.",
         description_en:
-          "Relational database for application persistence. Supabase as Backend-as-a-service with integrated auth, realtime, and storage — used in CalmWave for users and session history.",
+          "Relational database for application persistence. Supabase as Backend-as-a-service with integrated auth, realtime, and storage — used in CalmWave for authentication and optional recording sync.",
         context: "CalmWave · Fatec",
         context_en: "CalmWave · Fatec",
       },
@@ -240,11 +240,18 @@ export const stackData: StackCategory[] = [
     category_en: "AI & Machine Learning",
     items: [
       {
+        name: "ONNX Runtime",
+        description: "Inferência local com GTCRN para reduzir ruído durante a escuta ao vivo no Android.",
+        description_en: "On-device GTCRN inference for live noise reduction on Android.",
+        context: "CalmWave 2",
+        context_en: "CalmWave 2",
+      },
+      {
         name: "PyTorch (U-Net)",
         description:
-          "Treinamento e inferência de modelo U-Net para supressão de ruído em áudio via espectrogramas. Processamento de sinal em tempo real exposto como API REST.",
+          "Treinamento e inferência de modelo U-Net para supressão de ruído em áudio via espectrogramas. Pesquisa que deu origem ao CalmWave.",
         description_en:
-          "Training and inference of a U-Net model for audio noise suppression via spectrograms. Real-time signal processing exposed as a REST API.",
+          "Training and inference of a U-Net model for audio noise suppression via spectrograms. Research behind the original CalmWave.",
         context: "CalmWave · Fatec",
         context_en: "CalmWave · Fatec",
       },

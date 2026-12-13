@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useMediaQuery } from "@/hooks/useMediaQuery"
 
-const HOVER_SELECTOR = "a, button, [role='button'], [data-cursor-hover]"
+const HOVER_SELECTOR = "a, button, summary, select, [role='button'], [data-cursor-hover]"
 
 export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null)
@@ -83,6 +83,7 @@ export default function CustomCursor() {
           height: 6,
           borderRadius: "50%",
           background: "var(--color-accent)",
+          mixBlendMode: "difference",
           pointerEvents: "none",
           zIndex: 9999,
           willChange: "transform",
@@ -104,7 +105,7 @@ export default function CustomCursor() {
           pointerEvents: "none",
           zIndex: 9998,
           willChange: "transform",
-          mixBlendMode: isHovering ? "difference" : "normal",
+          mixBlendMode: "difference",
           transition: "width 0.25s ease, height 0.25s ease",
         }}
       />

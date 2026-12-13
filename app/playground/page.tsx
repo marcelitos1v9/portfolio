@@ -1,3 +1,4 @@
+import Continue from "@/components/layout/Continue"
 import type { Metadata } from "next"
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
@@ -30,6 +31,7 @@ export default function PlaygroundPage() {
         }}
       >
         <PlaygroundClient />
+        <Continue page="playground" />
       </main>
       <Footer />
     </>

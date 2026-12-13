@@ -14,25 +14,53 @@ export default function Navbar() {
   const { lang, setLang, t } = useLanguage()
   const lenis = useLenis()
 
-  const LINKS = [
+  const [section, setSection] = useState("")
+  const links = [
+    { href: "/#about", label: t.about_label },
+    { href: "/#expertise", label: t.expertise_label },
     { href: "/#projects", label: t.nav_projects },
+    { href: "/#timeline", label: t.timeline_label },
+    { href: "/#contact", label: t.nav_contact },
     { href: "/stack", label: t.nav_stack },
     { href: "/playground", label: t.nav_playground },
     { href: "/now", label: t.nav_now },
-    { href: "/#contact", label: t.nav_contact },
-    { href: "https://www.linkedin.com/in/marcelo-augusto-oo/", label: "LinkedIn", external: true },
-    { href: "https://github.com/marcelitos1v9", label: "GitHub", external: true },
   ]
+  const current =
+    pathname === "/" ? section : pathname.startsWith("/projects/") ? "/#projects" : pathname
+  const SectionLink = pathname === "/" ? "a" : Link
+  const active = links.find((link) => link.href === current)
+  function navCurrent(href: string) {
+    if (href === pathname) return "page"
+    if (href === current) return "location"
+  }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+    const sections =
+      pathname === "/"
+        ? Array.from(document.querySelectorAll<HTMLElement>("main > section[id]"))
+        : []
+    function update() {
+      setScrolled(window.scrollY > 40)
+      if (!sections.length) return
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
+      const active = sections
+        .filter((node) => node.getBoundingClientRect().top <= window.innerHeight * 0.33 || atEnd)
+        .at(-1)
+      setSection(active ? "/#" + active.id : "")
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
+  }, [pathname])
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false) }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false)
+    }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [])
@@ -82,66 +110,44 @@ export default function Navbar() {
           backdropFilter: scrolled || open ? "blur(12px)" : "none",
           WebkitBackdropFilter: scrolled || open ? "blur(12px)" : "none",
           borderBottom:
-            scrolled || open
-              ? "1px solid var(--color-border)"
-              : "1px solid transparent",
+            scrolled || open ? "1px solid var(--color-border)" : "1px solid transparent",
         }}
       >
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          aria-label="Ir para o início"
+          aria-label={t.cmd_go_home}
           style={{
-            fontFamily: "var(--font-dm-mono)",
-            fontSize: "0.875rem",
-            fontWeight: 400,
+            fontSize: "1.65rem",
+            fontStyle: "italic",
+            fontWeight: 1000,
             color: "var(--color-heading)",
-            letterSpacing: "0.08em",
+            letterSpacing: "-0.1em",
             textDecoration: "none",
             minHeight: "auto",
           }}
         >
-          MAA
+          MA<span style={{ color: "var(--color-accent)" }}>A</span>
         </Link>
 
         <nav
-          aria-label="Navegação principal"
-          style={{ display: "flex", alignItems: "center", gap: "2rem" }}
+          aria-label={lang === "pt" ? "Navegação principal" : "Main navigation"}
+          style={{ display: "flex", alignItems: "center", gap: "clamp(.9rem,1.6vw,2rem)" }}
           className="nav-desktop"
         >
-          {LINKS.map((link) =>
-            link.external ? (
-              <a
+          {links.map((link) => {
+            const Item = link.href.startsWith("/#") ? SectionLink : Link
+            return (
+              <Item
                 key={link.href}
                 href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${link.label} (abre em nova aba)`}
-                style={navLinkStyle}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--color-heading)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--color-body)")}
-              >
-                {link.label} ↗
-              </a>
-            ) : (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={pathname === link.href ? "page" : undefined}
-                style={{
-                  ...navLinkStyle,
-                  color: pathname === link.href ? "var(--color-heading)" : "var(--color-body)",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--color-heading)")}
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.color =
-                    pathname === link.href ? "var(--color-heading)" : "var(--color-body)")
-                }
+                className="nav-link"
+                aria-current={navCurrent(link.href)}
               >
                 {link.label}
-              </Link>
+              </Item>
             )
-          )}
+          })}
 
           <button
             onClick={() => setLang(lang === "pt" ? "en" : "pt")}
@@ -190,8 +196,17 @@ export default function Navbar() {
           </button>
         </nav>
 
+        {active && !open && <span className="mobile-location">{active.label}</span>}
         <button
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-label={
+            lang === "pt"
+              ? open
+                ? "Fechar menu"
+                : "Abrir menu"
+              : open
+                ? "Close menu"
+                : "Open menu"
+          }
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -210,9 +225,15 @@ export default function Navbar() {
           }}
           className="nav-hamburger"
         >
-          <span style={{ ...barStyle, transform: open ? "translateY(7px) rotate(45deg)" : "none" }} />
-          <span style={{ ...barStyle, opacity: open ? 0 : 1, transform: open ? "scaleX(0)" : "none" }} />
-          <span style={{ ...barStyle, transform: open ? "translateY(-7px) rotate(-45deg)" : "none" }} />
+          <span
+            style={{ ...barStyle, transform: open ? "translateY(7px) rotate(45deg)" : "none" }}
+          />
+          <span
+            style={{ ...barStyle, opacity: open ? 0 : 1, transform: open ? "scaleX(0)" : "none" }}
+          />
+          <span
+            style={{ ...barStyle, transform: open ? "translateY(-7px) rotate(-45deg)" : "none" }}
+          />
         </button>
       </header>
 
@@ -231,13 +252,14 @@ export default function Navbar() {
               background: "rgba(13,13,13,0.98)",
               display: "flex",
               flexDirection: "column",
-              justifyContent: "center",
-              padding: "calc(64px + env(safe-area-inset-top)) clamp(1.5rem, 8vw, 4rem) env(safe-area-inset-bottom)",
+              justifyContent: "flex-start",
+              padding:
+                "calc(64px + env(safe-area-inset-top)) clamp(1.5rem, 8vw, 4rem) env(safe-area-inset-bottom)",
               overflowY: "auto",
             }}
             aria-modal="true"
             role="dialog"
-            aria-label="Menu de navegação"
+            aria-label={lang === "pt" ? "Menu de navegação" : "Navigation menu"}
           >
             <motion.nav
               initial="hidden"
@@ -249,37 +271,26 @@ export default function Navbar() {
               }}
               style={{ display: "flex", flexDirection: "column", gap: 0 }}
             >
-              {LINKS.map((link) => {
+              {links.map((link) => {
+                const Item = link.href.startsWith("/#") ? SectionLink : Link
                 const itemVariants = {
                   hidden: { opacity: 0, x: -16 },
                   visible: { opacity: 1, x: 0 },
                 }
-                return link.external ? (
-                  <motion.a
-                    key={link.href}
-                    variants={itemVariants}
-                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setOpen(false)}
-                    style={{ ...mobileNavStyle, borderBottom: "1px solid var(--color-border)" }}
-                  >
-                    {link.label} ↗
-                  </motion.a>
-                ) : (
+                return (
                   <motion.div
                     key={link.href}
                     variants={itemVariants}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <Link
+                    <Item
                       href={link.href}
+                      aria-current={navCurrent(link.href)}
                       onClick={() => setOpen(false)}
                       style={{ ...mobileNavStyle, borderBottom: "1px solid var(--color-border)" }}
                     >
                       {link.label}
-                    </Link>
+                    </Item>
                   </motion.div>
                 )
               })}
@@ -309,7 +320,7 @@ export default function Navbar() {
       </AnimatePresence>
 
       <style>{`
-        @media (max-width: 768px) {
+        @media (max-width: 1040px) {
           .nav-desktop { display: none !important; }
           .nav-hamburger { display: flex !important; }
         }
@@ -330,12 +341,12 @@ const navLinkStyle: React.CSSProperties = {
 }
 
 const mobileNavStyle: React.CSSProperties = {
-  fontFamily: "var(--font-fraunces)",
-  fontSize: "clamp(1.75rem, 8vw, 3rem)",
-  fontWeight: 300,
+  letterSpacing: "-.045em",
+  fontSize: "clamp(1.35rem, 3.7svh, 2.9rem)",
+  fontWeight: 850,
   color: "var(--color-heading)",
   textDecoration: "none",
-  padding: "1.25rem 0",
+  padding: "clamp(.35rem,1.25svh,1.25rem) 0",
   display: "block",
   minHeight: "auto",
 }
